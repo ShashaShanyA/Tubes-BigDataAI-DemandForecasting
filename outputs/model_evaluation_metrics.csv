@@ -1,0 +1,3 @@
+Model,RMSE,MAE,R2_Score,Training_Time_Sec
+Random Forest Regressor (Baseline),385.9982,98.9514,0.9143,377.78
+Gradient Boosted Trees (Main),372.7242,97.5216,0.9201,873.57
