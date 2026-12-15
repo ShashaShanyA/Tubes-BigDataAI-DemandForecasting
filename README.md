@@ -134,12 +134,14 @@ Unduh dataset dari [Kaggle Store Sales - Time Series Forecasting](https://www.ka
 
 ## 📈 Hasil Evaluasi Model
 
-*(Tabel ini akan diperbarui setelah eksekusi final pada `02_modeling_evaluation.ipynb`)*
+Evaluasi dilakukan pada **81.972 baris data uji** (`>= 2017-07-01`) menggunakan `RegressionEvaluator` di PySpark MLlib:
 
-| Model Algoritma (PySpark MLlib) | RMSE | MAE | $R^2$ Score |
-| --- | --- | --- | --- |
-| **Random Forest Regressor (Baseline)** | *TBD* | *TBD* | *TBD* |
-| **Gradient Boosted Trees Regressor (Main)** | *TBD* | *TBD* | *TBD* |
+| Model Algoritma (PySpark MLlib) | RMSE | MAE | $R^2$ Score | Waktu Training |
+| :--- | :---: | :---: | :---: | :---: |
+| **Random Forest Regressor (Baseline)** | `385.9982` | `98.9514` | `0.9143` | `377.78 detik` |
+| **Gradient Boosted Trees Regressor (Main)** | **`372.7242`** | **`97.5216`** | **`0.9201`** | `873.57 detik` |
+
+Model **Gradient Boosted Trees (`GBTRegressor`)** mengungguli *baseline* Random Forest di seluruh metrik akurasi dengan penurunan RMSE sebesar **13,27 poin** dan capaian **$R^2$ sebesar 0,9201** (mampu menjelaskan 92,01% variansi permintaan harian lintas wilayah).
 
 ---
 
@@ -150,10 +152,17 @@ Unduh dataset dari [Kaggle Store Sales - Time Series Forecasting](https://www.ka
 * **Data Storage:** Apache Parquet
 * **Data Visualization:** Matplotlib, Seaborn, Pandas
 
-```
 
-### Tips Tambahan Agar Semakin Maksimal Saat Dinilai:
-* Setelah Orang 2 selesai menjalankan `02_modeling_evaluation.ipynb`, ganti bagian `*TBD*` pada tabel **Hasil Evaluasi Model** di `README.md` dengan angka RMSE, MAE, dan $R^2$ asli agar dosen langsung melihat hasil eksperimen saat membuka halaman utama GitHub.
-* Saat Orang 3 selesai membuat grafik di folder `outputs/`, Anda bisa menambahkan bagian `## 🖼️ Preview Visualisasi` di bawah tabel evaluasi dengan menyematkan gambar langsung (`![Prediksi](outputs/nama_file.png)`).
+## 🖼️ Preview Visualisasi
 
-```
+### 1. Tren Permintaan Aktual vs Prediksi Harian (Kategori `GROCERY I` — Kota Quito)
+![Prediksi vs Aktual Quito](outputs/01_prediksi_vs_aktual_quito.png)
+
+### 2. Komparasi Volume Permintaan Lintas 10 Wilayah Teratas
+![Permintaan per Wilayah](outputs/02_permintaan_per_wilayah.png)
+
+### 3. Top 10 Kategori Produk Berdasarkan Volume Permintaan
+![Top 10 Kategori Produk](outputs/03_top10_kategori_produk.png)
+
+### 4. Pengaruh Promosi dan Akhir Pekan terhadap Rata-Rata Permintaan
+![Pengaruh Promosi dan Weekend](outputs/04_pengaruh_promosi_weekend.png)
